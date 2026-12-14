@@ -323,6 +323,80 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
 
   <div class="callout">The receipt email is not the order. It is one copy of the order, sent to one address. The order id is the record, and it survives in the platform's purchase history whether or not the email arrived, whether or not it was filtered as spam, and whether or not it was ever sent to the address you actually read.</div>
 
+  <h2 id="free-loop">Find the charge first: identify the merchant before you dispute</h2>
+
+  <p>Search for the subscription you cannot identify and most of the first page is written by companies that sell subscription-manager apps. Five of the ten results end with the same sentence in different words: install our app and it will find everything for you. That is a real product, and it is also an answer to a different question, because the person searching usually wants one thing: to know who took the money and how to get it back, today, without handing a new app a read-only view of every transaction on the account.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>Where it happens</th>
+        <th>What it costs</th>
+        <th>What you walk away with</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Read the statement descriptor</td>
+        <td>The bank or card app you already have, in the transaction detail</td>
+        <td>Nothing, and no new account</td>
+        <td>The platform name or the merchant name, which decides everything after this</td>
+      </tr>
+      <tr>
+        <td>2. Check the platform's own purchase history</td>
+        <td><code>reportaproblem.apple.com</code> for <code>APPLE.COM/BILL</code>; Play order history for <code>GOOGLE *</code>; the merchant's billing portal for a bare merchant name</td>
+        <td>Nothing; sign-in with the account you already own</td>
+        <td>The order id, the plan, the date, and whether the subscription is still active</td>
+      </tr>
+      <tr>
+        <td>3. Decide: cancel, refund, or dispute</td>
+        <td>The same platform page, then the merchant, then the card issuer last</td>
+        <td>Nothing for the first two; a dispute has its own cost in time</td>
+        <td>Either a stopped renewal or a documented request with the order id attached</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Each step is doable in a browser tab. None of them requires an aggregator, and the aggregator route has a specific weakness worth naming: an app that reads your transactions can tell you a charge exists, but it cannot cancel a subscription that lives inside the App Store or inside a merchant's billing system, and it cannot file the refund for you. The cancellation and the refund both happen at the source, which is the platform your descriptor just named.</p>
+
+  <div class="callout">The descriptor is the free lookup key. Everything below this line, from the order id to the refund request, is reachable with the account you already have; the only thing an app adds is a dashboard over data you can read yourself.</div>
+
+  <h2 id="renewal-notice">Renewed without a reminder email? What the renewal-notice rules actually give you</h2>
+
+  <p>This phrase returns a different kind of page: law firms, class-action aggregators, a state attorney general, and a federal consumer-protection page. All of them discuss whether the renewal was legal, and none of them tell you what to do with the money that has already left the account. Both halves matter, and they answer different questions: the rules decide whether the charge should have happened, the refund routes decide whether you get it back.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Where you are</th>
+        <th>What the renewal-notice rules give you</th>
+        <th>What that means for the charge on your statement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A place with a mandatory pre-renewal notice</td>
+        <td>A stated requirement that the seller remind you before charging, with the terms, the amount, and the cancellation route</td>
+        <td>A missing reminder is a fact you can put in the refund request. It supports the request; it does not by itself reverse the charge</td>
+      </tr>
+      <tr>
+        <td>A place with no such requirement</td>
+        <td>Nothing specific. The seller's own terms are what you agreed to, and a reminder is a courtesy, not an obligation</td>
+        <td>The argument moves off "they should have warned me" and onto the terms you accepted, plus any mismatch between the terms and what was charged</td>
+      </tr>
+      <tr>
+        <td>The platform's own terms, in every case</td>
+        <td>A renewal schedule and a cancellation window, usually 24 hours before the period ends on app stores</td>
+        <td>This is the part that decides most disputes: the reminder is the soft ground, the cancellation window is the hard one</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>So the useful order is the reverse of the one the search results suggest. Establish the facts first: what the terms said about renewal, whether a notice was required where you live, and whether one arrived. Then take those facts straight into the refund route that matches the receipt, which is described above on this page. A missing reminder makes a refund request stronger and a card dispute better documented; it does not replace either of them, and a class action, whatever it eventually returns, does not put this month's charge back on the card.</p>
+
+  <div class="callout warn">"They never told me" is a supporting fact, not a route. The route is still the receipt: Apple, Google Play, or the merchant, and then the card as the last resort. Notice rules change what you can say in that request; they do not change where the request goes.</div>
+
   <h2 id="faq">Questions this page gets asked in the same order</h2>
 
   <details>
