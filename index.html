@@ -397,6 +397,58 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
 
   <div class="callout warn">"They never told me" is a supporting fact, not a route. The route is still the receipt: Apple, Google Play, or the merchant, and then the card as the last resort. Notice rules change what you can say in that request; they do not change where the request goes.</div>
 
+  <h2 id="locked">Account locked, banned, or deleted? The four payment rails still work when the app does not</h2>
+
+  <p>Every guide written for this situation ends the same way: call your bank and block the merchant. That is one action, and it only does one thing. A block stops future charges on that card and nothing else; the money already taken, including the renewal that fired while you were locked out, is untouched by it. Meanwhile the subscription itself keeps existing, which is exactly why it kept billing after you lost access: the plan lives in the billing system, not in the account you can no longer open. Deleting the app, changing the password, or being banned by a moderation decision does not close a subscription, and no amount of retrying the login will.</p>
+
+  <p>Below the app there are four rails, and they differ in one way that decides everything: whether the rail can reach backwards into a posted charge or only forwards into the next one.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Rail</th>
+        <th>Can it reverse a charge already posted</th>
+        <th>Can it stop the next one</th>
+        <th>Prerequisite you need without app access</th>
+        <th>Typical window</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Card (chargeback through the issuer)</td>
+        <td>Yes, that is what a dispute is</td>
+        <td>Yes, and the block is a separate request</td>
+        <td>The last four digits and the statement descriptor, both visible on your statement</td>
+        <td>Set by the card network, commonly 60 to 120 days from the statement date</td>
+      </tr>
+      <tr>
+        <td>PayPal automatic payments</td>
+        <td>Yes, through the Resolution Center</td>
+        <td>Yes, from the Automatic Payments list, no merchant contact needed</td>
+        <td>PayPal login only, which is not the locked product account</td>
+        <td>Disputes generally 180 days from the transaction</td>
+      </tr>
+      <tr>
+        <td>Bank account debit (ACH)</td>
+        <td>Yes, through the bank's error-resolution process</td>
+        <td>Yes, by revoking the debit authorization</td>
+        <td>Your bank's own portal or phone line</td>
+        <td>In the US, generally 60 days from the statement showing the debit</td>
+      </tr>
+      <tr>
+        <td>App Store or Google Play</td>
+        <td>Yes, by reporting the purchase</td>
+        <td>Yes, from the subscription list</td>
+        <td>The store account itself, which is usually a separate login from the product account</td>
+        <td>Store rules; the cancellation window is the one that matters</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The order that works when you cannot log in: identify the rail from the statement descriptor, then use the rail that requires the least access. PayPal and the card issuer never ask you to sign into the product. The store route works only if the store account is not the locked one, which is worth checking before you spend an hour on a password reset you cannot finish. And a dispute is not a cancellation: filing one while the subscription stays open produces a second charge next month that you then have to dispute again. Do both, in that order, on the rail that owns the money.</p>
+
+  <div class="callout warn">A block and a refund are two requests. The bank's block dialog will not return money that already left, and the app's refund form is unreachable if the app is what locked you out.</div>
+
   <h2 id="faq">Questions this page gets asked in the same order</h2>
 
   <details>
