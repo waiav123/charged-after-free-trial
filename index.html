@@ -56,6 +56,7 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
       <a href="#apple">Apple</a>
       <a href="#google">Google Play</a>
       <a href="#web">Web and card</a>
+      <a href="#no-receipt">No receipt</a>
       <a href="#timing">Cancel vs refund</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -276,6 +277,51 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
   </ol>
 
   <p>One request per channel, not one per day. Re-sending the same request resets the queue position on some systems and adds nothing to the file. If a refusal comes back, the second message quotes the refusal and adds one fact the first message did not have, which is usually the cancellation timestamp or the usage record.</p>
+
+  <h2 id="no-receipt">No receipt email? Find the charge first, then dispute it</h2>
+
+  <p>A different version of this problem arrives without any paper at all: the statement shows a charge, no email ever came, and the payer does not know which company took the money or which account it belongs to. Every prevention page assumes an email exists, so the first useful move is skipped. The statement itself is the receipt you have. Read the descriptor, and it tells you the platform before you contact anyone.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>What the statement says</th>
+        <th>Who billed you</th>
+        <th>Where the order id lives</th>
+        <th>What still is not proven</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>APPLE.COM/BILL</code></td>
+        <td>Apple, on behalf of an App Store subscription</td>
+        <td><code>reportaproblem.apple.com</code>, after signing in with the Apple ID that made the purchase; the receipt number is listed per purchase</td>
+        <td>That the Apple ID is the same one you sign in with on the device today. Household sharing, a second Apple ID, and a purchase made on an older phone all break that assumption.</td>
+      </tr>
+      <tr>
+        <td><code>GOOGLE *</code> followed by a name</td>
+        <td>Google Play, and the name after the asterisk is the developer</td>
+        <td>Play Store → Payments and subscriptions → Budget and order history; each purchase carries an order number starting <code>GPA</code></td>
+        <td>That the purchase is on the Google account you are currently signed into. Play purchases attach to one account, and a refund request cannot see the other one.</td>
+      </tr>
+      <tr>
+        <td>A merchant name you do not recognise, with no platform prefix</td>
+        <td>The merchant itself, billed straight to the card</td>
+        <td>The merchant's own billing portal or invoice, reached from the email domain of that name; if that fails, the card issuer can name the acquirer behind the descriptor</td>
+        <td>That the merchant and the service you used are the same company. White-label billing, a rebranded app, and a payment processor acting for several products all produce a name that appears nowhere in the app.</td>
+      </tr>
+      <tr>
+        <td><code>PAYPAL *</code> followed by a name</td>
+        <td>PayPal, passing on a merchant's charge</td>
+        <td>PayPal activity, where the merchant name and the transaction id are both listed; the recurring agreement lives under Payments → Automatic payments</td>
+        <td>That the subscription was started inside PayPal. It may have been started on the merchant's site with PayPal as the funding source, and in that case the merchant holds the cancellation.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The order matters, and it is the part the prevention pages leave out. Reading the descriptor first costs one minute and decides which of the three routes on this page you are on. Opening a card dispute first costs four to eight weeks, closes the merchant's own support path while the dispute is open, and in the common case where the charge turns out to be a real renewal the dispute is decided against the payer and the subscription keeps renewing. The order id is what every support system searches by, and the statement descriptor is how you find the order id when the receipt email is gone.</p>
+
+  <div class="callout">The receipt email is not the order. It is one copy of the order, sent to one address. The order id is the record, and it survives in the platform's purchase history whether or not the email arrived, whether or not it was filtered as spam, and whether or not it was ever sent to the address you actually read.</div>
 
   <h2 id="faq">Questions this page gets asked in the same order</h2>
 
