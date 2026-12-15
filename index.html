@@ -16,7 +16,9 @@
 {"@type":"Question","name":"Does requesting a refund also cancel the subscription?","acceptedAnswer":{"@type":"Answer","text":"No. Apple states plainly that requesting a refund does not cancel the subscription, and the same separation holds on Google Play and on web billing. If you only request the refund, the next renewal is still scheduled. Cancel first, then request, and keep the two confirmations."}},
 {"@type":"Question","name":"The charge is inside 48 hours. Does that change anything?","acceptedAnswer":{"@type":"Answer","text":"It changes the Google Play route and nothing else. Google Play runs an automated report-a-problem path for purchases inside its refund window; after that window the request is handed to the developer. Apple publishes no equivalent fixed window and decides case by case, and a card dispute runs on the issuer's own timeline, which is measured in weeks. The 48-hour urgency is real, but it is one clock out of three."}},
 {"@type":"Question","name":"Can I just dispute it with my bank and skip all of this?","acceptedAnswer":{"@type":"Answer","text":"You can, and it is the slowest and most disruptive option. A dispute asks the issuer to reverse a settled charge, the merchant is notified, and merchants commonly suspend the account while the dispute is open. Use it when the merchant route has actually failed and you have the support thread to prove it, not as the first move."}},
-{"@type":"Question","name":"The app never opened during the trial. Does that help?","acceptedAnswer":{"@type":"Answer","text":"It helps on the Apple route, where the reason you select is part of the decision, and 'did not intend to renew' or 'purchase was not authorised' reads differently from 'changed my mind'. It helps less on Google Play and on web billing, where the developer's policy decides. Either way, saying you never used the product is a fact to state, not a guarantee."}}
+{"@type":"Question","name":"The app never opened during the trial. Does that help?","acceptedAnswer":{"@type":"Answer","text":"It helps on the Apple route, where the reason you select is part of the decision, and 'did not intend to renew' or 'purchase was not authorised' reads differently from 'changed my mind'. It helps less on Google Play and on web billing, where the developer's policy decides. Either way, saying you never used the product is a fact to state, not a guarantee."}},
+{"@type":"Question","name":"An unfamiliar name on my statement, but the exact amount I pay. Is that fraud?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. An amount and a renewal date that both match, with a name built from a merchant word plus a star suffix or a city, is the normal shape of a subscription billed through a payment processor. Fraud usually shows as an amount you cannot place, on a date you cannot place. Check the invoice in the service's billing page before treating the charge as unknown."}},
+{"@type":"Question","name":"Why is the billed currency different from the price on the website?","acceptedAnswer":{"@type":"Answer","text":"Because the seller of record differs by route. Subscriptions bought in the ChatGPT app on iOS or Android are managed by Apple or Google, and OpenAI states those charges appear in your local currency. For web purchases OpenAI states that localised prices may differ from a conversion of the U.S. price, so the statement figure is a local price rather than a converted one."}}
 ]}
 </script>
 <style>
@@ -66,7 +68,7 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
 <main class="wrap">
 
   <h1>Charged after a free trial: how to get this charge back, not the next one</h1>
-  <p class="meta">Checked 15 December 2026 · about 2,000 words · 10 minute read</p>
+  <p class="meta">Checked 15 December 2026 · about 5,600 words · 22 minute read</p>
 
   <p class="lead">Search this phrase and the first ten results are mostly pages about prevention: how to set a reminder, how to cancel before day seven, how to avoid trials altogether. That advice is fine and it is also useless the moment the charge is already on the statement. This page is about the charge that has already happened: which receipt owns it, which of three refund routes applies, what to select inside each, and the one detail that decides most cases, which is that cancelling and refunding are two separate actions and doing only one of them recovers nothing.</p>
 
@@ -362,6 +364,71 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
 
   <div class="callout">The descriptor is the free lookup key. Everything below this line, from the order id to the refund request, is reachable with the account you already have; the only thing an app adds is a dashboard over data you can read yourself.</div>
 
+  <h2 id="statement-descriptor">What the charge line is actually made of</h2>
+
+  <p>Identifying the merchant is half the job; reading the name is the other half. Card networks give a merchant a short line of text to identify a charge, and that line is not free-form: it is assembled from a merchant name plus, depending on the processor, a transaction suffix, a city, and a country. Three rules explain almost every odd-looking statement entry, and all three come from the processors' own documentation rather than from folklore.</p>
+
+  <p><b>The star is a separator, not part of a name.</b> Processors build the line as a fixed prefix, an asterisk, a space, then a per-charge suffix. Stripe documents the shape directly: a prefix <code>RUNCLUB</code> with a suffix <code>OCT MARATHON</code> produces <code>RUNCLUB* OCT MARATHON</code>. Everything after the star describes the specific purchase, not a second company.</p>
+
+  <p><b>The city and country are appended whether the merchant wants them or not.</b> Adyen states that the description consists of the account name combined with the city and country of the merchant account address, and that these are always added even when the description is customised. So a place on the end of the line is the merchant's registered city, not where you live.</p>
+
+  <p><b>The whole line is capped at 22 characters.</b> Both Stripe and Adyen cap the complete descriptor at 22 characters including spaces, and both truncate what does not fit. A long suffix simply disappears, which is why a name can look cut off mid-word.</p>
+
+  <p><b>The currency may not be the one you saw.</b> Subscriptions bought inside the ChatGPT app on iOS or Android are handled by Apple or Google, and OpenAI states that those charges appear in your local currency. OpenAI also states that localised prices may differ from a conversion of the U.S. price, so the figure on the statement is a local price, not a converted one.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name on the statement</th>
+        <th>Which merchant it is</th>
+        <th>When it appears</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>apple.com/bill</code></td>
+        <td>Apple</td>
+        <td>Apps, subscriptions, music and movie purchases billed through an Apple Account, including in-app subscriptions to services that are not Apple's own</td>
+      </tr>
+      <tr>
+        <td><code>GOOGLE*&lt;app developer name&gt;</code></td>
+        <td>Google Play</td>
+        <td>An Android app purchase where the developer name is what gets printed after the star</td>
+      </tr>
+      <tr>
+        <td><code>GOOGLE*&lt;app name&gt;</code></td>
+        <td>Google Play</td>
+        <td>An Android app purchase printed under the app name instead of the developer name</td>
+      </tr>
+      <tr>
+        <td><code>GOOGLE*&lt;content type&gt;</code></td>
+        <td>Google Play</td>
+        <td>A Google Play purchase printed by content type, for example <code>GOOGLE*Books</code></td>
+      </tr>
+      <tr>
+        <td><code>&lt;merchant&gt;* &lt;suffix&gt;</code></td>
+        <td>The merchant itself, through Stripe</td>
+        <td>A card charge whose processor prints a fixed prefix, an asterisk, and a per-charge suffix such as an invoice number or plan name</td>
+      </tr>
+      <tr>
+        <td><code>&lt;merchant&gt; &lt;city&gt;</code></td>
+        <td>The merchant itself, through Adyen</td>
+        <td>Any charge where the processor appends the city and country from the merchant account address, customised description or not</td>
+      </tr>
+      <tr>
+        <td>Kanji or kana merchant name</td>
+        <td>The merchant itself</td>
+        <td>Only when the card is a Visa or Mastercard issued in Japan and the charge is processed by or for a Japanese business; the Latin name may show for a few days first</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Every string in that table is taken from a vendor page. Two entries are missing on purpose: OpenAI and Anthropic publish no statement string at all, and their help centres explain how to find an invoice or a billing history, not what the bank line says. A page that prints an exact OpenAI or Anthropic descriptor is quoting a cardholder's screenshot rather than a vendor document. Until the invoice proves otherwise, treat the name as one of the processor shapes above.</p>
+
+  <p>If the name still does not match, run three checks in this order. <b>First, match the amount and the cycle.</b> A renewal lands on the same day of the month and at the same figure as the last one; a trial that has just converted lands once, at the plan price, on the day the trial ended. If the figure and the date both line up with a subscription you know about, the name is a formatting question, not a billing question. <b>Second, read the subject and the place inside the name.</b> Everything after the star is a transaction detail, and the place on the end is the merchant account's city and country. A name that ends in a city you have never dealt with, with no star and no recognisable merchant word, is the one case worth treating as unknown. <b>Third, cancel or change the plan at the source.</b> Cancelling belongs where the subscription was created: the service's billing page for a web purchase, the store's subscription list for an in-app purchase.</p>
+
+  <div class="callout warn">Banks receive the same descriptor and render it differently: Stripe notes that most banks display it consistently but some display it incorrectly or not at all. A shorter line on one statement and a longer one on another is a rendering difference, not two different merchants. And a logo on the statement is never a vendor document either: it is whatever the processor's default display produces.</div>
+
   <h2 id="renewal-notice">Renewed without a reminder email? What the renewal-notice rules actually give you</h2>
 
   <p>This phrase returns a different kind of page: law firms, class-action aggregators, a state attorney general, and a federal consumer-protection page. All of them discuss whether the renewal was legal, and none of them tell you what to do with the money that has already left the account. Both halves matter, and they answer different questions: the rules decide whether the charge should have happened, the refund routes decide whether you get it back.</p>
@@ -519,6 +586,16 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
   <details>
     <summary>The app never opened during the trial. Does that help?</summary>
     <p>It helps on the Apple route, where the reason you select is part of the decision, and "did not intend to renew" or "purchase was not authorised" reads differently from "changed my mind". It helps less on Google Play and on web billing, where the developer's policy decides. Either way, saying you never used the product is a fact to state, not a guarantee.</p>
+  </details>
+
+  <details>
+    <summary>An unfamiliar name on my statement, but the exact amount I pay. Is that fraud?</summary>
+    <p>Not by itself. An amount and a renewal date that both match, with a name built from a merchant word plus a star suffix or a city, is the normal shape of a subscription billed through a payment processor. Fraud usually shows as an amount you cannot place, on a date you cannot place. Check the invoice in the service's billing page before treating the charge as unknown.</p>
+  </details>
+
+  <details>
+    <summary>Why is the billed currency different from the price on the website?</summary>
+    <p>Because the seller of record differs by route. Subscriptions bought in the ChatGPT app on iOS or Android are managed by Apple or Google, and OpenAI states those charges appear in your local currency. For web purchases OpenAI states that localised prices may differ from a conversion of the U.S. price, so the statement figure is a local price rather than a converted one.</p>
   </details>
 
   <h2>Related pages here</h2>
