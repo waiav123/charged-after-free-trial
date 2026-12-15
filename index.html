@@ -449,6 +449,46 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
 
   <div class="callout warn">A block and a refund are two requests. The bank's block dialog will not return money that already left, and the app's refund form is unreachable if the app is what locked you out.</div>
 
+  <h2 id="region">The same charge looks different in another country, and that changes where you complain</h2>
+
+  <p>A statement descriptor is not one fixed string per company. It is built from the platform, the storefront or payment-profile country, and a billing suffix, so the same subscription can print as one thing in the United States and something noticeably different in the United Kingdom, Ireland, Japan, or anywhere the account was opened. This matters more than it sounds: people search for the exact string they see, find a page written for a different country, follow its steps, and end up in the wrong complaint queue, because the queue follows the storefront that took the money, not the country you are sitting in.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>What varies</th>
+        <th>How it shows up on the statement</th>
+        <th>What it decides</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Platform prefix</td>
+        <td>The company name, sometimes shortened or prefixed with a payment-processor abbreviation</td>
+        <td>Which refund route applies: store, merchant, or processor</td>
+      </tr>
+      <tr>
+        <td>Storefront or payment-profile country</td>
+        <td>A country or region code appended to the name, and the currency of the charge</td>
+        <td>Which country's support team owns the case, and which consumer rules apply</td>
+      </tr>
+      <tr>
+        <td>Billing suffix and tax lines</td>
+        <td>A short tag after the name, plus a separate tax or VAT line where the storefront collects it</td>
+        <td>Whether a second line on the same day is a duplicate charge or the tax on the first one</td>
+      </tr>
+      <tr>
+        <td>Local payment method</td>
+        <td>A processor name instead of the brand, when the charge went through a local wallet or bank redirect</td>
+        <td>Who to contact first, because the brand may never see the transaction</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The practical rule is to read the descriptor as a pattern rather than a string: brand or processor first, then the country or currency, then the suffix. Match on the pattern and the country, not on the exact text from someone else's screenshot. Two consequences follow. A refund guide written for the US storefront will send you to a form that does not exist for a UK or Japanese account. And a charge that looks unfamiliar may simply be the same subscription billed through a different storefront than the one you signed up on, which is the case worth checking before you dispute anything.</p>
+
+  <div class="callout">The country in the descriptor is the country that took the money. It is the one that has to give it back, even if you have never been there.</div>
+
   <h2 id="faq">Questions this page gets asked in the same order</h2>
 
   <details>
